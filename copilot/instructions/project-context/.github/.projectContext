@@ -1,0 +1,10 @@
+# Everything below is INCLUDED in Copilot's project context.
+src/
+docs/
+*.md
+*.py
+*.java
+*.kt
+*.yaml
+*.yml
+*.json
