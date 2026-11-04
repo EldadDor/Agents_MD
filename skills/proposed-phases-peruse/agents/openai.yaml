@@ -1,0 +1,6 @@
+interface:
+  display_name: "Proposed Phases Peruse (PPP)"
+  short_description: "Critically review phases and control roadmap scope"
+  default_prompt: "Use $proposed-phases-peruse to critically review the roadmap and propose justified phase changes through G0."
+policy:
+  allow_implicit_invocation: false
