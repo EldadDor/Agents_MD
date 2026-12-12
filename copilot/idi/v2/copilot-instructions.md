@@ -10,6 +10,32 @@
 - Apply this rule to indirect invocations through scripts and build tools as well. If isolation cannot be guaranteed, stop and report it.
 - Never change parent-session proxy variables, persistent environment variables, system proxy settings or registry settings.
 
+## Mandatory proxy bypass
+
+- Always execute local pip, npm, npx, Maven, and their equivalent commands through the approved proxy-bypass wrappers.
+- Use `noproxy.ps1` when executing commands through PowerShell.
+- Use `noproxy.cmd` when executing commands through Windows CMD.
+- Both wrappers are available through the Windows PATH.
+- Preserve the original session proxy environment and existing package manager configurations.
+- Never modify, replace, or bypass these wrappers.
+- Never change PowerShell execution policies to enable wrapper execution.
+- If a wrapper is unavailable, blocked, or fails, stop and report the problem.
+- Do not construct alternative proxy-bypass mechanisms without explicit approval.
+
+### PowerShell examples
+
+- `noproxy.ps1 python -m pip install -r requirements.txt`
+- `noproxy.ps1 npm.cmd ci`
+- `noproxy.ps1 mvn.cmd clean verify`
+
+### CMD examples
+
+- `noproxy.cmd python -m pip install -r requirements.txt`
+- `noproxy.cmd npm ci`
+- `noproxy.cmd mvn clean verify`
+
+This policy applies exclusively to local Windows operations, not remote Linux operations.
+
 ## Dependency management
 - Use existing global, user and project tool configurations. Resolve packages, dependencies and plugins exclusively through approved internal Artifactory repositories.
 - pip: use the configured index `http://artifactory:8081/artifactory/api/pypi/pypi-virtual/simple`.
